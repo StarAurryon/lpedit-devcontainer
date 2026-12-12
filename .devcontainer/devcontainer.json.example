@@ -1,0 +1,51 @@
+{
+  "name": "LPEdit (Go + Wails v2 + Node)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "GO_VERSION": "1",
+      "NODE_MAJOR": "26"
+    }
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/LPEdit,type=bind,consistency=cached",
+  "workspaceFolder": "/workspaces/LPEdit",
+  "remoteUser": "root",
+  "mounts": [
+    "source=${localEnv:HOME}/.vibe,target=/root/.vibe,type=bind",
+    "source=${localEnv:HOME}/.ssh,target=/root/.ssh,type=bind",
+    "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
+    "source=${localEnv:XDG_RUNTIME_DIR},target=${localEnv:XDG_RUNTIME_DIR},type=bind",
+    "source=/dev/dri,target=/dev/dri,type=bind"
+  ],
+  "remoteEnv": {
+    "MISTRAL_API_KEY": "${localEnv:MISTRAL_API_KEY}"
+  },
+  "containerEnv": {
+    "CGO_ENABLED": "1",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "DISPLAY": "${localEnv:DISPLAY}",
+    "WAYLAND_DISPLAY": "${localEnv:WAYLAND_DISPLAY}",
+    "XDG_RUNTIME_DIR": "${localEnv:XDG_RUNTIME_DIR}",
+    "XAUTHORITY": "${localEnv:XAUTHORITY}",
+    "SSH_AUTH_SOCK": "${localEnv:SSH_AUTH_SOCK}"
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "forwardPorts": [
+    34115
+  ],
+  "portsAttributes": {
+    "34115": {
+      "label": "wails dev"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.Go",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  }
+}

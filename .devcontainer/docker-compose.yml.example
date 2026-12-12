@@ -1,0 +1,44 @@
+# Template to copy to .devcontainer/docker-compose.yml (gitignored file).
+#   cp .devcontainer/docker-compose.yml.example .devcontainer/docker-compose.yml
+#   cd .devcontainer && podman-compose up -d
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GO_VERSION: "1"
+        NODE_MAJOR: "26"
+    image: lpedit-devcontainer
+    init: true
+    command: sleep infinity
+    working_dir: /workspaces/LPEdit
+    volumes:
+      # Both repositories (and the devcontainer) live on the host.
+      - ..:/workspaces/LPEdit:cached
+      # Caches shared across container recreations.
+      - go-mod-cache:/go/pkg/mod
+      - go-build-cache:/root/.cache/go-build
+      - ${HOME}/.vibe:/root/.vibe
+      - ${HOME}/.ssh:/root/.ssh
+      # Display: X11/XWayland and Wayland sockets (plus session bus and SSH
+      # agent), and the GPU device.
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ${XDG_RUNTIME_DIR}:${XDG_RUNTIME_DIR}
+      - /dev/dri:/dev/dri
+    environment:
+      CGO_ENABLED: "1"
+      # Debian's Mesa cannot drive the host GPU: fall back to software rendering.
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY:-}
+      DISPLAY: ${DISPLAY:-}
+      WAYLAND_DISPLAY: ${WAYLAND_DISPLAY:-}
+      XDG_RUNTIME_DIR: ${XDG_RUNTIME_DIR:-}
+      XAUTHORITY: ${XAUTHORITY:-}
+      SSH_AUTH_SOCK: ${SSH_AUTH_SOCK:-}
+    ports:
+      - "34115:34115"
+
+volumes:
+  go-mod-cache:
+  go-build-cache:

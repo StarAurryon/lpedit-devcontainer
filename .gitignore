@@ -1,0 +1,9 @@
+# Local devcontainer configuration, not shared.
+.devcontainer/devcontainer.json
+.devcontainer/docker-compose.yml
+.devcontainer/postinstall.local.sh
+.devcontainer/.env
+
+# Sub-projects, cloned by .devcontainer/post-create.sh.
+/lpedit/
+/lpedit-lib/

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Copy this file to postinstall.local.sh (gitignored) to install your own tools.
+# It runs at the end of .devcontainer/post-create.sh.
+# Mistral Vibe is already installed in the image; use this for extra tooling.
+set -euo pipefail
+
+# --- Extra Go tools ---
+# go install example.com/tool@latest
+
+# --- Extra npm packages ---
+# npm install --global <package>
